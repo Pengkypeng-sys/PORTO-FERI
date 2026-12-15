@@ -1,137 +1,204 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Colors */
-  --color-bau-bg: #F7F6F2;
-  --color-bau-bg2: #EFEDE7;
-  --color-bau-border: #E6E3DB;
-  --color-bau-ink: #18181A;
-  --color-bau-ink2: #3a3a3c;
-  --color-bau-muted: #888888;
-  --color-bau-white: #ffffff;
-  --color-bau-green: #3CB371;
+/* Tema: gelap bawaan (class .dark di <html>, dipasang skrip di layout.tsx); terang sebagai alternatif lewat ThemeToggle.
+   Variabel di :root = tema terang, di .dark = tema gelap. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Typography */
-  --font-serif: var(--font-dm-serif), 'DM Serif Display', serif;
-  --font-mono: var(--font-space-mono), 'Space Mono', monospace;
-  --font-sans: var(--font-body), system-ui, sans-serif;
+:root {
+  --c-base: #f6f5fb;
+  --c-panel: #ffffff;
+  --c-title: #14131f;          /* judul */
+  --c-ink: #14131f;            /* teks isi */
+  --c-mute: #4a495f;           /* teks pendukung: 8.0:1 di latar */
+  --c-edge: #14131f;           /* border 2px gaya spidol */
+  --c-line: rgb(20 19 31 / 0.14);
+  --c-lime-ink: #2f6b00;       /* teks aksen hijau: 6.0:1 */
+  --c-violet-ink: #7c3aed;     /* teks aksen ungu: 5.3:1 */
+  --c-sky-ink: #0369a1;        /* teks aksen biru: 5.5:1 */
+  --c-btn2: #7c3aed;           /* garis tombol sekunder */
+  --btn1-edge: #14131f;
+  --btn1-shadow: 4px 4px 0 #14131f;
+  --btn1-shadow-hover: 6px 6px 0 #14131f;
+  --btn-violet-edge: #14131f;
+  --btn-outline-bg: #ffffff;
+  --hl: rgb(182 255 46 / 0.7);  /* sorotan spidol di balik kata kunci */
+  --shadow-hard: 4px 4px 0 #14131f;
+  --shadow-hard-lg: 6px 6px 0 #14131f;
+  --splat-sun: #ffd23f;
+  --splat-violet: #c9a6ff;
+  --splat-sky: #8fd8ff;
+  --splat-lime: #b6ff2e;
+  --splat-opacity: 0.9;
+  --doodle-lime: #5fa800;
+  --doodle-violet: #7c3aed;
+  --doodle-sky: #0284c7;
+  --doodle-sun: #f0b400;
+  --underline-edge: #14131f;
+  --sticker-filter: drop-shadow(0 0 0 #14131f) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 0 0 #14131f) drop-shadow(-2px 0 0 #14131f) drop-shadow(0 2px 0 #14131f) drop-shadow(0 -2px 0 #14131f) drop-shadow(5px 6px 0 rgb(20 19 31 / 0.25));
+}
+
+.dark {
+  color-scheme: dark;
+  --c-base: #0b0b12;
+  --c-panel: #151522;
+  --c-title: #ffffff;
+  --c-ink: #d9d9e6;            /* teks isi: 12.5:1 di panel */
+  --c-mute: #b4b4c8;           /* teks pendukung: 8.3:1 di panel, 9.2:1 di latar */
+  --c-edge: rgb(255 255 255 / 0.18);
+  --c-line: rgb(255 255 255 / 0.14);
+  --c-lime-ink: #b6ff2e;
+  --c-violet-ink: #c084fc;
+  --c-sky-ink: #38bdf8;
+  --c-btn2: #c084fc;
+  --btn1-edge: #b6ff2e;
+  --btn1-shadow: 0 0 14px rgb(182 255 46 / 0.35);
+  --btn1-shadow-hover: 0 0 28px rgb(182 255 46 / 0.6);
+  --btn-violet-edge: #a64dff;
+  --btn-outline-bg: transparent;
+  --hl: rgb(182 255 46 / 0.32);
+  --shadow-hard: 0 0 0 0 transparent;
+  --shadow-hard-lg: 0 0 0 2px rgb(182 255 46 / 0.9), 0 0 24px rgb(182 255 46 / 0.3); /* outline neon saat hover */
+  --splat-violet: #a64dff;
+  --splat-sky: #38bdf8;
+  --splat-opacity: 1;
+  --doodle-lime: #b6ff2e;
+  --doodle-violet: #c084fc;
+  --doodle-sky: #38bdf8;
+  --doodle-sun: #ffd23f;
+  --underline-edge: transparent;
+  --sticker-filter: drop-shadow(4px 0 0 #38bdf8) drop-shadow(-4px 0 0 #38bdf8) drop-shadow(0 4px 0 #38bdf8) drop-shadow(0 -4px 0 #38bdf8) drop-shadow(0 0 22px rgb(56 189 248 / 0.5));
+}
+
+@theme inline {
+  --color-base: var(--c-base);
+  --color-panel: var(--c-panel);
+  --color-title: var(--c-title);
+  --color-ink: var(--c-ink);
+  --color-mute: var(--c-mute);
+  --color-edge: var(--c-edge);
+  --color-line: var(--c-line);
+  --color-lime-ink: var(--c-lime-ink);
+  --color-violet-ink: var(--c-violet-ink);
+  --color-sky-ink: var(--c-sky-ink);
+  /* Isian tetap sama di kedua tema; teks di atasnya selalu on-accent (hitam, >=4.8:1). */
+  --color-lime: #b6ff2e;
+  --color-violet: #a64dff;
+  --color-sky: #38bdf8;
+  --color-sun: #ffd23f;
+  --color-on-accent: #0b0b12;
+
+  --font-marker: var(--nf-marker), 'Permanent Marker', cursive;
+  --font-hand: var(--nf-kalam), 'Kalam', cursive;
+  --font-sans: var(--nf-outfit), system-ui, sans-serif;
+}
+
+@utility shadow-hard {
+  box-shadow: var(--shadow-hard);
+}
+@utility shadow-hard-lg {
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* Kartu: latar panel, border 2px, radius 16px. `card-lift` menambah efek terangkat + outline neon (tema gelap) saat hover/fokus. */
+@utility card {
+  border: 2px solid var(--c-edge);
+  background-color: var(--c-panel);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-hard);
+  transition: box-shadow 0.2s ease;
+  &:hover {
+    box-shadow: var(--shadow-hard-lg);
+  }
+}
+@utility card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translate(-3px, -3px) rotate(-0.6deg);
+    box-shadow: var(--shadow-hard-lg);
+  }
+}
+
+/* Tombol. Utama: hijau limau + glow; sekunder: outline ungu terang; violet: isi ungu (CTA header). Membesar sedikit saat hover. */
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem; /* target sentuh >= 44px */
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background-color: #b6ff2e;
+  color: #0b0b12;
+  border-color: var(--btn1-edge);
+  box-shadow: var(--btn1-shadow);
+}
+.btn-primary:hover { box-shadow: var(--btn1-shadow-hover); }
+.btn-violet {
+  background-color: #a64dff;
+  color: #0b0b12;
+  border-color: var(--btn-violet-edge);
+  box-shadow: var(--btn1-shadow);
+}
+.btn-violet:hover { box-shadow: var(--btn1-shadow-hover); }
+.btn-outline {
+  background-color: var(--btn-outline-bg);
+  color: var(--c-title);
+  border-color: var(--c-btn2);
+}
+.btn-outline:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-btn2) 30%, transparent); }
+
+/* Kata kunci di paragraf: sorotan spidol hijau limau. Pakai satu atau dua kata per paragraf. */
+.hl {
+  background-color: transparent; /* <mark> bawaan browser berlatar kuning */
+  background-image: linear-gradient(transparent 58%, var(--hl) 58%);
+  color: var(--c-title);
+  font-weight: 600;
+  padding: 0 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@layer base {
+  h1, h2, h3, h4 { color: var(--c-title); }
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--c-base);
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bau-bg);
-  color: var(--color-bau-ink);
-  font-size: 14px;
-  line-height: 1.6;
+  background-color: var(--c-base);
+  color: var(--c-ink);
+  font-size: 16px;
+  line-height: 1.65;
   position: relative;
 }
 
-/* Subtle Animated Noise/Grid Background */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Animations */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-  animation: fade-in 0.25s ease-out;
-}
-
-/* Scroll reveal: hidden until useFadeUp adds .is-visible */
-.fade-up {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fade-up.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 ::selection {
-  background: var(--color-bau-ink);
-  color: var(--color-bau-bg);
+  background: #b6ff2e;
+  color: #0b0b12;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-bau-green);
+  outline: 3px solid var(--c-violet-ink);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-up { opacity: 1; transform: none; transition: none; }
-  .hero-in { opacity: 1; animation: none; }
-  .line-mask > span { transform: none; animation: none; }
-  .animate-fade-in { animation: none; }
-}
-
-/* Hero entrance: staggered rise + masked line reveal (delay via --d) */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes line-up {
-  from { transform: translateY(110%); }
-  to { transform: none; }
-}
-.hero-in {
-  opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
-}
-.line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-.line-mask > span {
-  display: block;
-  transform: translateY(110%);
-  animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
-}
-
-/* Blueprint grid: the "infrastructure drawing" motif used behind the hero */
-.bg-blueprint {
-  background-image:
-    linear-gradient(to right, var(--color-bau-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-bau-border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 70% at 30% 35%, #000 20%, transparent 75%);
-}
-
-/* Interactive Underline */
-.link-underline {
-  position: relative;
-}
-.link-underline::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 1px;
-  bottom: -2px;
-  left: 0;
-  background-color: currentColor;
-  transform-origin: bottom right;
-  transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
+  .btn:hover, .btn:active { transform: none; }
 }
 
 /* ---- CV (/cv): A4 sheet on screen, exact A4 page when printed to PDF ---- */
@@ -192,7 +259,7 @@ body::before {
 @media print {
   @page { size: A4; margin: 0; }
   html, body { background: #fff !important; }
-  body::before, nav, footer { display: none !important; }
+  header, footer { display: none !important; }
   .cv-wrap { padding: 0; background: #fff; overflow: visible; display: block; }
   .cv-sheet { box-shadow: none; width: 210mm; min-height: 0; height: 297mm; overflow: hidden; }
 }

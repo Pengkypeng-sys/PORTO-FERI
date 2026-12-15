@@ -1,7 +1,8 @@
 export const NAV = [
+  { label: "Beranda", href: "/" },
   { label: "Profil", href: "/profil" },
-  { label: "Keahlian", href: "/skills" },
   { label: "Proyek", href: "/proyek" },
+  { label: "Keahlian", href: "/skills" },
   { label: "Pendidikan", href: "/pendidikan" },
   { label: "Kontak", href: "/kontak" },
 ];

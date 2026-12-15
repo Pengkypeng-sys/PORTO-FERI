@@ -1,26 +1,17 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { CV_SHARED, CV_VARIANTS } from "@/data/cv";
 import { SITE } from "@/data/site";
 
-// Warna mengikuti token di globals.css (--color-bau-*).
-const INK = "#18181A";
-const BG = "#F7F6F2";
-const MUTED = "#888888";
-const GREEN = "#3CB371";
+const TITLE = `${SITE.name} · Full Stack Developer`;
 
-const headline = CV_VARIANTS.fullstack.headline;
-
-export const alt = `${CV_SHARED.fullName} — ${headline}`;
+export const alt = TITLE;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const [serif, mono] = await Promise.all([
-    readFile(join(process.cwd(), "assets/fonts/DMSerifDisplay-Regular.ttf")),
-    readFile(join(process.cwd(), "assets/fonts/SpaceMono-Regular.ttf")),
-  ]);
+  const logo = await readFile(join(process.cwd(), "public/brand/feri-mark-512.png"));
+  const src = `data:image/png;base64,${logo.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -30,55 +21,20 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "88px 80px 72px",
-          background: INK,
-          // Garis kisi tipis seperti latar blueprint di hero situs.
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          color: BG,
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 40,
+          background: "#0b0b12",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "DM Serif Display",
-              fontSize: 134,
-              lineHeight: 1,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            {CV_SHARED.fullName}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: 44,
-              fontFamily: "Space Mono",
-              fontSize: 26,
-              color: "#b5b5b5",
-            }}
-          >
-            {headline}
-          </div>
+        {/* Lencana putih supaya biru tua logo terbaca di latar gelap, sama seperti header situs. */}
+        <div style={{ display: "flex", background: "#ffffff", borderRadius: 56, padding: 28 }}>
+          <img src={src} width={240} height={240} alt="" />
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", width: 64, height: 8, background: GREEN, marginBottom: 28 }} />
-          <div style={{ display: "flex", fontFamily: "Space Mono", fontSize: 26, color: MUTED }}>
-            {`${SITE.status} · ${SITE.location}`}
-          </div>
-        </div>
+        <div style={{ display: "flex", fontSize: 56, color: "#ffffff", letterSpacing: "0.01em" }}>{TITLE}</div>
+        <div style={{ display: "flex", width: 120, height: 10, borderRadius: 5, background: "#b6ff2e" }} />
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: "DM Serif Display", data: serif, style: "normal", weight: 400 },
-        { name: "Space Mono", data: mono, style: "normal", weight: 400 },
-      ],
-    },
+    { ...size },
   );
 }
