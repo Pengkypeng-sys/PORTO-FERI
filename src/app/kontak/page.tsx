@@ -1,91 +1,96 @@
-"use client";
-
-import { useFadeUp } from "@/hooks/useFadeUp";
-import { SITE } from "@/data/site";
+import { FiArrowUpRight, FiDownload, FiMail, FiMapPin } from "react-icons/fi";
+import Button from "@/components/Button";
+import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 import SocialIcon from "@/components/SocialIcon";
-import type { ReactNode } from "react";
-import { FiDownload } from "react-icons/fi";
+import { SITE } from "@/data/site";
 
-interface ContactRow {
-  title: string;
-  sub: string;
-  href: string;
-  icon: ReactNode;
-}
-
-const ICON_CLS = "w-4 h-4";
-
-const ROWS: ContactRow[] = [
-  { title: SITE.whatsapp.handle, sub: SITE.whatsapp.label, href: SITE.whatsapp.url, icon: <SocialIcon label={SITE.whatsapp.label} className={ICON_CLS} /> },
-  ...SITE.socials.map((s) => ({ title: s.handle, sub: s.label, href: s.url, icon: <SocialIcon label={s.label} className={ICON_CLS} /> })),
-  ...(SITE.cvUrl
-    ? [{ title: "Unduh CV", sub: "Curriculum Vitae (PDF)", href: SITE.cvUrl, icon: <FiDownload className={ICON_CLS} aria-hidden /> }]
-    : []),
-];
+const ROWS = [SITE.whatsapp, ...SITE.socials];
 
 export default function Kontak() {
-  useFadeUp();
-
   return (
-    <section className="bg-bau-ink grid grid-cols-1 md:grid-cols-2 flex-1" id="kontak">
-      <div className="p-11 md:p-[56px_48px] border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-between gap-10 fade-up">
-        <div>
-          <div className="font-mono text-[11px] tracking-widest uppercase text-white/50 mb-5">Kontak</div>
-          <h2 className="font-serif text-[clamp(2.5rem,4.6vw,4.25rem)] text-bau-bg leading-[1] tracking-[-0.03em]">
-            Punya lowongan IT? <em className="text-[#f5f3ee]/50">Mari bicara.</em>
-          </h2>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="group inline-flex items-center gap-3 mt-8 font-serif text-[clamp(1.1rem,2vw,1.6rem)] text-bau-green break-all"
-          >
-            <span className="link-underline">{SITE.email}</span>
-            <span className="font-mono text-[14px] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-          </a>
-        </div>
-        <ul className="flex flex-col gap-3 list-none p-0">
-          <li className="flex items-center gap-2.5 text-[13px] text-white/60">
-            <span className="w-[7px] h-[7px] rounded-full bg-bau-green shrink-0" />
-            {SITE.status}
-          </li>
-          <li className="flex items-center gap-2.5 text-[13px] text-white/60">
-            <span className="text-[13px] text-white/40">⌖</span>
-            {SITE.location}
-          </li>
-        </ul>
-      </div>
+    <>
+      <PageHeader label="Ayo ngobrol" title="Kontak" decor="c">
+        Punya lowongan IT atau proyek menarik? Mari bicara, saya <mark className="hl">terbuka untuk peluang baru</mark>.
+      </PageHeader>
 
-      <div className="p-11 md:p-[56px_48px] flex flex-col justify-between gap-8 fade-up">
-        <ul className="flex flex-col list-none p-0 border-b border-white/10">
-          {ROWS.map((r) => (
-            <li key={r.href} className="border-t border-white/10">
-              <a
-                href={r.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-[18px] hover:bg-white/[0.03] transition-colors"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <span className="grid place-items-center w-9 h-9 shrink-0 border border-white/15 text-white/70 group-hover:bg-bau-green group-hover:border-bau-green group-hover:text-bau-ink transition-colors">
-                    {r.icon}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-[14px] text-white/85 mb-0.5 truncate">{r.title}</div>
-                    <div className="font-mono text-[10px] text-white/45">{r.sub}</div>
-                  </div>
-                </div>
-                <span className="text-white/40 text-[18px] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href={`mailto:${SITE.email}`}
-          className="bg-bau-white text-bau-ink p-[16px_22px] flex items-center justify-between hover:bg-bau-bg2 transition-colors"
-        >
-          <span className="font-mono text-[10px] tracking-widest uppercase">Mulai percakapan</span>
-          <span className="font-mono text-[10px] tracking-widest uppercase">↗</span>
-        </a>
-      </div>
-    </section>
+      <section id="kontak">
+        <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-2">
+          <Reveal className="lg:row-span-2">
+            <div className="card flex h-full flex-col gap-8 p-6 md:p-8">
+              <div>
+                <p className="-rotate-2 font-hand text-2xl font-bold text-violet-ink">halo!</p>
+                <h2 className="mt-1 font-marker text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+                  Punya lowongan IT? <span className="text-lime-ink">Mari bicara.</span>
+                </h2>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 break-all text-lg font-semibold text-title underline decoration-lime decoration-4 underline-offset-4 transition hover:text-lime-ink md:text-xl"
+                >
+                  <FiMail className="size-5 shrink-0" aria-hidden />
+                  {SITE.email}
+                </a>
+              </div>
+
+              <div className="mt-auto flex flex-wrap gap-4">
+                <Button href={SITE.cvUrl} download="CV_Feriman_FullStack_Developer.pdf">
+                  <FiDownload className="size-5" aria-hidden />
+                  Unduh CV
+                </Button>
+                <Button variant="outline" href={`mailto:${SITE.email}`}>
+                  <FiMail className="size-5" aria-hidden />
+                  Kirim email
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+
+          <ul className="grid list-none gap-4 sm:grid-cols-2">
+            {ROWS.map((r, i) => (
+              <li key={r.url} className={i === 0 ? "sm:col-span-2" : undefined}>
+                <Reveal delay={i * 0.06} className="h-full">
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card card-lift flex h-full items-center justify-between gap-4 p-6"
+                  >
+                    <span className="flex min-w-0 items-center gap-4">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-edge bg-base text-title">
+                        <SocialIcon label={r.label} className="size-6" />
+                      </span>
+                      <span className="min-w-0 leading-snug">
+                        <span className="block truncate text-lg font-semibold text-title">{r.handle}</span>
+                        <span className="block text-sm text-mute">{r.label}</span>
+                      </span>
+                    </span>
+                    <FiArrowUpRight className="size-5 shrink-0 text-title" aria-hidden />
+                  </a>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+
+          <Reveal className="lg:col-start-2">
+            <ul className="card grid list-none gap-4 p-6 sm:grid-cols-2">
+              <li className="flex items-center gap-3">
+                <span aria-hidden className="size-3.5 shrink-0 rounded-full bg-lime shadow-[0_0_10px_#b6ff2e]" />
+                <span>
+                  <span className="block text-sm text-mute">Status</span>
+                  <span className="block font-semibold text-title">{SITE.status}</span>
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <FiMapPin className="size-5 shrink-0 text-violet-ink" aria-hidden />
+                <span>
+                  <span className="block text-sm text-mute">Lokasi</span>
+                  <span className="block font-semibold text-title">{SITE.location}</span>
+                </span>
+              </li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

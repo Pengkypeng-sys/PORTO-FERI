@@ -1,19 +1,21 @@
-"use client";
-
 import Image from "next/image";
-import { useFadeUp } from "@/hooks/useFadeUp";
-import SectionHeader from "@/components/SectionHeader";
+import { ArrowUpRight } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 import { PROJECTS, MORE_PROJECTS, type Project } from "@/data/projects";
+
+// Tanpa warna latar: tiap pemakaian menambah bg-* sendiri (dua kelas bg-* sekaligus bertabrakan).
+const CHIP = "rounded-full border-2 border-edge px-3 py-1 text-sm font-medium";
 
 function ProjectCard({ pr, priority = false, wide = false }: { pr: Project; priority?: boolean; wide?: boolean }) {
   const feat = pr.featured;
-  // Featured and "wide" (odd one out in the 2-column grid) cards use the side-by-side layout.
+  // Kartu unggulan dan kartu "sisa" di grid 2 kolom memakai tata letak berdampingan di layar lebar.
   const split = feat || wide;
   const body = (
     <>
       <div
-        className={`relative aspect-[16/10] overflow-hidden bg-bau-bg2 border-b border-bau-border ${
-          split ? "lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r" : ""
+        className={`relative aspect-[16/10] overflow-hidden border-b-2 border-edge bg-base ${
+          split ? "lg:aspect-auto lg:min-h-[420px] lg:border-b-0 lg:border-r-2" : ""
         }`}
       >
         <Image
@@ -22,115 +24,131 @@ function ProjectCard({ pr, priority = false, wide = false }: { pr: Project; prio
           fill
           priority={priority}
           sizes={split ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-          className={`transition-transform duration-700 ease-out group-hover:scale-[1.04] object-cover object-top`}
+          className="object-cover object-top"
         />
       </div>
-      <div className={`flex flex-col flex-1 ${split ? "p-[24px_24px_26px] lg:p-[44px_44px_40px]" : "p-[20px_22px_22px]"}`}>
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className={`font-serif leading-[1.15] text-bau-ink group-hover:text-bau-green transition-colors ${feat ? "text-[28px] lg:text-[36px] tracking-[-0.02em]" : "text-[19px]"}`}>
-            {pr.name}
-          </h3>
+      <div className={`flex flex-1 flex-col ${split ? "p-6 lg:p-10" : "p-6"}`}>
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <span className={`${CHIP} bg-sun text-on-accent`}>{pr.status}</span>
           {pr.link ? (
-            <span className="font-mono text-[14px] text-bau-muted group-hover:text-bau-green transition-colors" aria-hidden>
-              ↗
-            </span>
+            <ArrowUpRight className="size-6 shrink-0 text-ink" aria-hidden />
           ) : (
-            pr.note && (
-              <span className="font-mono text-[10px] tracking-wider uppercase text-bau-muted shrink-0 pt-1.5 text-right">
-                {pr.note}
-              </span>
-            )
+            pr.note && <span className="shrink-0 pt-1.5 text-right font-hand text-[1rem] font-bold text-mute">{pr.note}</span>
           )}
         </div>
-        <p className={`text-bau-ink2 mb-5 ${feat ? "text-[15px] leading-[1.75]" : "text-[14px] leading-[1.7]"}`}>{pr.desc}</p>
+        <h2 className={`font-marker leading-[1.15] ${feat ? "text-3xl lg:text-4xl" : "text-xl md:text-2xl"}`}>{pr.name}</h2>
+        <p className="mt-3 leading-relaxed text-ink">{pr.desc}</p>
         {pr.stack && (
-          <ul className="flex flex-wrap gap-1.5 list-none p-0 mb-6">
+          <ul className="mt-5 flex flex-wrap gap-2">
             {pr.stack.map((t) => (
-              <li key={t} className="font-mono text-[11px] py-1 px-2.5 border border-bau-border text-bau-ink2 bg-bau-white">
+              <li key={t} className={`${CHIP} bg-panel`}>
                 {t}
               </li>
             ))}
           </ul>
         )}
-        <div className="mt-auto border-t border-bau-border pt-4 flex items-center justify-between gap-3 flex-wrap">
-          <span className="font-mono text-[11px] tracking-widest uppercase text-bau-muted">{pr.status}</span>
-          {pr.badges?.map((b) => (
-            <span key={b} className="font-mono text-[10px] tracking-wider text-bau-ink2 border border-bau-border bg-bau-white px-2 py-0.5">
-              {b}
-            </span>
-          ))}
-        </div>
+        {pr.badges && (
+          <ul className="mt-auto flex flex-wrap gap-2 pt-5">
+            {pr.badges.map((b) => (
+              <li key={b} className={`${CHIP} bg-lime text-on-accent`}>
+                {b}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </>
   );
 
-  const cls =
-    "group flex flex-col bg-bau-bg hover:bg-bau-white transition-colors duration-500 fade-up";
-  const layout = split ? `${cls} md:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]` : cls;
+  const cls = `card flex h-full flex-col overflow-hidden ${split ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : ""}`;
 
   return pr.link ? (
-    <a href={pr.link} target="_blank" rel="noopener noreferrer" className={layout}>
+    <a
+      href={pr.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`card-lift ${cls}`}
+    >
       {body}
     </a>
   ) : (
-    <div className={layout}>{body}</div>
+    <div className={cls}>{body}</div>
   );
 }
 
 export default function Proyek() {
-  useFadeUp();
+  const odd = (PROJECTS.length - 1) % 2 === 1;
 
   return (
-    <section className="border-b border-bau-border flex-1" id="proyek">
-      <SectionHeader label="Proyek" title="Yang sudah" accent="berjalan." />
+    <>
+      <PageHeader label="Proyek" title="Yang sudah" accent="berjalan." decor="a">
+        <p>Bagian saya: <mark className="hl">merancang kebutuhan dan alur</mark>, membangun, men-deploy, lalu mengoperasikannya di lingkungan nyata.</p>
+      </PageHeader>
 
-      <div className="p-[0_24px_32px] md:p-[0_48px_40px] fade-up">
-        <p className="text-[14px] text-bau-ink2 leading-[1.7] max-w-[760px] border-l-2 border-bau-green pl-4">
-          Bagian saya: merancang kebutuhan dan alur, membangun, men-deploy, lalu mengoperasikannya di lingkungan nyata.
-        </p>
-      </div>
+      <div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-bau-border border-t border-bau-border">
-        {PROJECTS.map((pr, i) => (
-          <ProjectCard
-            key={pr.id}
-            pr={pr}
-            priority={i < 3}
-            wide={!pr.featured && i === PROJECTS.length - 1 && (PROJECTS.length - 1) % 2 === 1}
-          />
-        ))}
-      </div>
+        <div className="mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-16">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            {PROJECTS.map((pr, i) => {
+              const wide = !pr.featured && odd && i === PROJECTS.length - 1;
+              return (
+                <Reveal
+                  key={pr.id}
+                  delay={(i % 2) * 0.08}
+                  className={pr.featured || wide ? "md:col-span-2" : undefined}
+                >
+                  <ProjectCard pr={pr} priority={i < 3} wide={wide} />
+                </Reveal>
+              );
+            })}
+          </div>
 
-      <div className="p-[40px_24px_48px] md:p-[56px_48px_64px] bg-bau-bg2 border-t border-bau-border">
-        <h3 className="font-mono text-[11px] tracking-widest uppercase text-bau-muted mb-8 fade-up">Proyek lainnya</h3>
-        <ul className="list-none p-0">
-          {MORE_PROJECTS.map((m) => {
-            const inner = (
-              <>
-                <div className="flex items-start justify-between gap-4 mb-1">
-                  <span className="font-serif text-[21px] leading-[1.2] group-hover:text-bau-green transition-colors">{m.name}</span>
-                  <span className="font-mono text-[11px] tracking-widest uppercase text-bau-muted shrink-0 pt-1 text-right">
-                    {m.status}
-                  </span>
-                </div>
-                <p className="text-[14px] text-bau-ink2 leading-[1.7] max-w-[760px] mb-3">{m.desc}</p>
-                <p className="font-mono text-[11px] text-bau-muted">{m.stack.join(" · ")}</p>
-              </>
-            );
-            return (
-              <li key={m.id} className="border-t border-bau-border fade-up">
-                {m.link ? (
-                  <a href={m.link} target="_blank" rel="noopener noreferrer" className="group block py-6">
-                    {inner}
-                  </a>
-                ) : (
-                  <div className="group py-6">{inner}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+          <Reveal>
+            <h2 className="mb-8 mt-20 font-marker text-3xl md:text-4xl">Proyek lainnya</h2>
+          </Reveal>
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            {MORE_PROJECTS.map((m, i) => {
+              const inner = (
+                <>
+                  <div className="mb-3 flex items-start justify-between gap-3">
+                    <span className={`${CHIP} bg-violet text-on-accent`}>{m.status}</span>
+                    {m.link && <ArrowUpRight className="size-6 shrink-0 text-ink" aria-hidden />}
+                  </div>
+                  <h3 className="font-marker text-xl leading-[1.15] md:text-2xl">{m.name}</h3>
+                  <p className="mt-3 leading-relaxed text-ink">{m.desc}</p>
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-5">
+                    {m.stack.map((t) => (
+                      <li key={t} className={CHIP}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              );
+              const cls = "card flex h-full flex-col p-6";
+              return (
+                <li key={m.id}>
+                  <Reveal delay={(i % 2) * 0.08} className="h-full">
+                    {m.link ? (
+                      <a
+                        href={m.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${m.name} (buka tautan jurnal)`}
+                        className={`card-lift ${cls}`}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

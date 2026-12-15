@@ -1,28 +1,16 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, DM_Serif_Display, Space_Mono } from "next/font/google";
+import { Permanent_Marker, Kalam, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/MotionProvider";
 
-const fontBody = Instrument_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const fontMarker = Permanent_Marker({ variable: "--nf-marker", subsets: ["latin"], weight: "400" });
+const fontKalam = Kalam({ variable: "--nf-kalam", subsets: ["latin"], weight: ["400", "700"] });
+const fontOutfit = Outfit({ variable: "--nf-outfit", subsets: ["latin"] });
 
-const fontDMSerifDisplay = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const fontSpaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
+// Bawaan: tema gelap (class "dark" sudah ada di SSR). Skrip ini menghapusnya sebelum cat pertama bila pengguna memilih terang.
+const THEME_INIT = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 // Vercel menyuntikkan domain produksi; di lokal jatuh ke localhost.
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -57,14 +45,19 @@ export default function RootLayout({
       lang="id"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${fontBody.variable} ${fontDMSerifDisplay.variable} ${fontSpaceMono.variable} antialiased`}
+      className={`dark ${fontMarker.variable} ${fontKalam.variable} ${fontOutfit.variable} antialiased`}
     >
-      <body className="font-sans bg-bau-bg text-bau-ink min-h-screen text-[14px] leading-[1.6] overflow-x-hidden flex flex-col">
-        <Navbar />
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
-        <Footer />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
+      <body className="font-sans bg-base text-ink min-h-screen overflow-x-hidden flex flex-col">
+        <MotionProvider>
+          <Navbar />
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -2,86 +2,96 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import Button from "@/components/Button";
+import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 import { NAV } from "@/data/nav";
-import { SITE } from "@/data/site";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav className="bg-bau-bg/90 border-b border-bau-border px-6 md:px-12 flex items-center justify-between h-[64px] sticky top-0 z-50 backdrop-blur-[12px]">
-      <Link
-        href="/"
-        className="flex items-center gap-2.5 text-bau-ink"
-        onClick={() => setIsOpen(false)}
-        aria-label="Feriman, beranda"
-      >
-        <span className="grid place-items-center w-7 h-7 bg-bau-ink text-bau-bg font-serif text-[17px] leading-none">F</span>
-        <span className="font-serif text-[19px] tracking-[-0.01em]">Feriman</span>
-      </Link>
+    <header className="sticky top-0 z-50 border-b-2 border-edge bg-base/90 backdrop-blur-md">
+      <nav aria-label="Utama" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:px-10">
+        <Logo subtitle priority onClick={() => setOpen(false)} />
 
-      <ul className="hidden md:flex gap-9 list-none">
-        {NAV.map(({ label, href }) => {
-          const active = pathname === href;
-          return (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`group relative font-mono text-[11px] tracking-widest uppercase transition-colors ${
-                  active ? "text-bau-ink font-bold" : "text-bau-muted hover:text-bau-ink"
-                }`}
-              >
-                {label}
-                <span
-                  className={`absolute -bottom-[22px] left-0 h-[2px] bg-bau-ink transition-all duration-300 ${
-                    active ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="flex items-center gap-4">
-        <span className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-bau-ink tracking-widest uppercase">
-          <span className="w-[7px] h-[7px] rounded-full bg-bau-green" />
-          {SITE.status}
-        </span>
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          className="md:hidden font-mono text-[11px] tracking-widest uppercase text-bau-ink border border-bau-ink px-3 py-1.5 hover:bg-bau-ink hover:text-bau-white transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? "Tutup" : "Menu"}
-        </button>
-      </div>
-
-      {isOpen && (
-        <div
-          id="mobile-menu"
-          className="absolute top-[64px] left-0 w-full bg-bau-bg border-b border-bau-border md:hidden px-6 py-2 shadow-xl animate-fade-in z-40"
-        >
-          <ul className="list-none">
-            {NAV.map(({ label, href }) => (
-              <li key={href} className="border-b border-bau-border last:border-b-0">
+        <ul className="hidden list-none gap-7 lg:flex">
+          {NAV.map(({ label, href }) => {
+            const active = pathname === href;
+            return (
+              <li key={href}>
                 <Link
                   href={href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block py-4 font-serif text-[26px] leading-none ${pathname === href ? "text-bau-ink" : "text-bau-ink/70"}`}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-title ${active ? "text-title" : "text-mute"}`}
                 >
                   {label}
+                  {active && <span className="absolute inset-x-0 bottom-0 h-[6px] rounded-full border-2 border-edge bg-lime" aria-hidden />}
                 </Link>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
+
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Button href="/kontak" variant="violet" className="!hidden !px-4 !py-2 sm:!inline-flex">
+            Ayo Ngobrol
+          </Button>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-11 place-items-center rounded-xl border-2 border-edge bg-panel transition hover:-translate-y-0.5 hover:shadow-hard lg:hidden"
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+          </button>
         </div>
-      )}
-    </nav>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-x-0 top-16 border-b-2 border-edge bg-base px-5 pb-6 lg:hidden"
+          >
+            <ul className="list-none">
+              {NAV.map(({ label, href }) => (
+                <li key={href} className="border-b border-line">
+                  <Link
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === href ? "page" : undefined}
+                    className={`block py-3.5 font-marker text-2xl ${pathname === href ? "text-lime-ink" : "text-ink"}`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Button href="/kontak" variant="violet" className="mt-5 w-full">
+              Ayo Ngobrol
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
