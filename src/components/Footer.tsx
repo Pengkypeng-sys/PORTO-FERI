@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import SocialIcon from "@/components/SocialIcon";
@@ -46,8 +47,19 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={`mailto:${SITE.email}`}
+                aria-label={`Email: ${SITE.email}`}
+                className="grid size-11 place-items-center rounded-xl border-2 border-edge bg-base transition hover:-translate-y-0.5 hover:bg-lime hover:text-on-accent hover:shadow-hard"
+              >
+                <Mail className="size-5" aria-hidden />
+              </a>
+            </li>
           </ul>
-          <p className="mt-4 text-sm text-mute">{SITE.email}</p>
+          <a href={`mailto:${SITE.email}`} className="mt-2 inline-flex min-h-11 items-center break-all text-sm text-mute hover:text-title">
+            {SITE.email}
+          </a>
         </div>
       </div>
       <p className="border-t-2 border-edge px-5 py-4 text-center text-sm text-mute md:px-10">
