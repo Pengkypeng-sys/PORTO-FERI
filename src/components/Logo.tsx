@@ -13,8 +13,7 @@ interface LogoProps {
 
 /**
  * Logo "F" bergradasi oranye-biru. Seluruh area logo adalah tautan ke "/".
- * Ukuran kotak logo tetap di kedua tema (padding 4px selalu ada); lencana putih hanya terlihat di mode gelap
- * supaya biru tuanya terbaca di latar #0b0b12.
+ * Tanpa lencana: logo tampil langsung di atas latar, di kedua tema. Padding 4px dipertahankan supaya ukuran header tidak bergeser.
  */
 export default function Logo({ subtitle = false, size = "md", priority = false, onClick }: LogoProps) {
   const box = size === "lg" ? "size-10" : "size-[30px] md:size-9";
@@ -25,9 +24,7 @@ export default function Logo({ subtitle = false, size = "md", priority = false, 
       aria-label="Feriman, Full Stack Developer, beranda"
       className="group inline-flex min-h-11 items-center gap-3 text-title"
     >
-      <span
-        className="rounded-xl p-1 transition-transform duration-150 group-hover:-rotate-[4deg] group-focus-visible:-rotate-[4deg] motion-reduce:transition-none motion-reduce:group-hover:rotate-0 dark:bg-white"
-      >
+      <span className="rounded-xl p-1 transition-transform duration-150 group-hover:-rotate-[4deg] group-focus-visible:-rotate-[4deg] motion-reduce:transition-none motion-reduce:group-hover:rotate-0">
         <Image src="/brand/feri-mark-192.png" alt="Logo Feriman" width={36} height={36} priority={priority} className={`block ${box}`} />
       </span>
       {subtitle && (
